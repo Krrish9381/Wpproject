@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>LNMIIT | Shortlisting & Selection Module</title>
+  <meta name="description" content="LNMIIT Shortlisting and Selection Module – Manage candidates, test results, and final offers."/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-badge">LN</div>
+    <h2>LNMIIT</h2>
+    <p>Selection Module</p>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-title">Main</div>
+    <a href="/" class="nav-item active" id="nav-dashboard">
+      <span class="icon">🏠</span> Dashboard
+    </a>
+    <div class="nav-section-title">Modules</div>
+    <a href="/candidates" class="nav-item" id="nav-candidates">
+      <span class="icon">👥</span> Candidates & Shortlist
+    </a>
+    <a href="/results" class="nav-item" id="nav-results">
+      <span class="icon">📋</span> Test / Interview Results
+    </a>
+    <a href="/selection" class="nav-item" id="nav-selection">
+      <span class="icon">🏆</span> Final Selection & Offers
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <p></p>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1>Dashboard</h1>
+      <p>Shortlisting &amp; Selection Overview</p>
+    </div>
+    <div class="topbar-right">
+      <div class="badge-live">LIVE</div>
+      <div class="avatar">AD</div>
+    </div>
+  </header>
+
+  <main class="content">
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card gold">
+        <div class="stat-icon">👤</div>
+        <div class="stat-value" id="stat-total">–</div>
+        <div class="stat-label">Total Applicants</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-icon">✅</div>
+        <div class="stat-value" id="stat-shortlisted">–</div>
+        <div class="stat-label">Shortlisted</div>
+      </div>
+      <div class="stat-card blue">
+        <div class="stat-icon">📄</div>
+        <div class="stat-value" id="stat-results">–</div>
+        <div class="stat-label">Results Uploaded</div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-icon">🏆</div>
+        <div class="stat-value" id="stat-selected">–</div>
+        <div class="stat-label">Finally Selected</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-icon">📬</div>
+        <div class="stat-value" id="stat-offers">–</div>
+        <div class="stat-label">Offers Sent</div>
+      </div>
+    </div>
+
+    <!-- Two-column grid -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px;">
+
+      <!-- Module quick-links -->
+      <div class="card">
+        <div class="card-header"><h2>📌 Quick Actions</h2></div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+          <a href="/candidates" class="btn btn-secondary" style="justify-content:center;">👥 Manage Candidates &amp; Shortlist</a>
+          <a href="/results"    class="btn btn-secondary" style="justify-content:center;">📋 Upload Test / Interview Results</a>
+          <a href="/selection"  class="btn btn-secondary" style="justify-content:center;">🏆 Final Selection &amp; Offer Status</a>
+        </div>
+      </div>
+
+      <!-- Pipeline -->
+      <div class="card">
+        <div class="card-header"><h2>📊 Selection Pipeline</h2></div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:16px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+              <span>Shortlisting Rate</span><span id="pct-shortlist">0%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="bar-shortlist" style="width:0%"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+              <span>Results Uploaded</span><span id="pct-results">0%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="bar-results" style="width:0%;background:linear-gradient(90deg,#1d4ed8,#60a5fa)"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+              <span>Selection Rate</span><span id="pct-selected">0%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="bar-selected" style="width:0%;background:linear-gradient(90deg,#6d28d9,#a78bfa)"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+              <span>Offer Acceptance</span><span id="pct-offer">0%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="bar-offer" style="width:0%;background:linear-gradient(90deg,#047857,#34d399)"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Candidates Table -->
+    <div class="card">
+      <div class="card-header">
+        <h2>🕐 Recent Applications</h2>
+        <a href="/candidates" class="btn btn-secondary btn-sm">View All →</a>
+      </div>
+      <div class="card-body" style="padding:0;">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Roll No</th>
+                <th>Department</th>
+                <th>Applying For</th>
+                <th>CGPA</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recent-tbody">
+              <tr><td colspan="6"><div class="empty-state"><div class="empty-icon">🔄</div><p>Loading…</p></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="toast-container"></div>
+<script src="js/utils.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

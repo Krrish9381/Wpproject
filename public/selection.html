@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>LNMIIT | Final Selection & Offers</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-badge">LN</div>
+    <h2>LNMIIT</h2>
+    <p>Selection Module</p>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-title">Main</div>
+    <a href="/"           class="nav-item"><span class="icon">🏠</span> Dashboard</a>
+    <div class="nav-section-title">Modules</div>
+    <a href="/candidates" class="nav-item"><span class="icon">👥</span> Candidates & Shortlist</a>
+    <a href="/results"    class="nav-item"><span class="icon">📋</span> Test / Interview Results</a>
+    <a href="/selection"  class="nav-item active"><span class="icon">🏆</span> Final Selection & Offers</a>
+  </nav>
+  <div class="sidebar-footer"><p></p></div>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-left"><h1>Final Selection & Offers</h1><p>Finalize decisions and manage offer letters</p></div>
+    <div class="topbar-right">
+      <button class="btn btn-primary" id="btn-add-selection">+ Add Selection</button>
+      <div class="avatar">AD</div>
+    </div>
+  </header>
+
+  <main class="content">
+    <!-- Stats -->
+    <div class="stats-grid" style="grid-template-columns:repeat(5,1fr);margin-bottom:24px;">
+      <div class="stat-card gold">  <div class="stat-icon">📑</div><div class="stat-value" id="sel-total">–</div>   <div class="stat-label">Total Records</div></div>
+      <div class="stat-card purple"><div class="stat-icon">🏆</div><div class="stat-value" id="sel-selected">–</div><div class="stat-label">Selected</div></div>
+      <div class="stat-card red">   <div class="stat-icon">❌</div><div class="stat-value" id="sel-rejected">–</div><div class="stat-label">Rejected</div></div>
+      <div class="stat-card blue">  <div class="stat-icon">⏳</div><div class="stat-value" id="sel-wait">–</div>   <div class="stat-label">Waitlisted</div></div>
+      <div class="stat-card green"> <div class="stat-icon">📬</div><div class="stat-value" id="sel-offers">–</div> <div class="stat-label">Offers Sent</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>🏆 Selection Records</h2>
+        <div class="filter-row">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="search-sel" placeholder="Search candidate…"/>
+          </div>
+          <select class="filter-select" id="filter-final">
+            <option value="">All Decisions</option>
+            <option>Pending</option><option>Selected</option>
+            <option>Rejected</option><option>Waitlisted</option>
+          </select>
+          <select class="filter-select" id="filter-offer">
+            <option value="">All Offer Status</option>
+            <option>Not Issued</option><option>Offer Sent</option>
+            <option>Offer Accepted</option><option>Offer Declined</option><option>Offer Revoked</option>
+          </select>
+        </div>
+      </div>
+      <div class="card-body" style="padding:0;">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th><th>Candidate</th><th>Roll No</th><th>Dept</th>
+                <th>Role</th><th>Score</th><th>Decision</th>
+                <th>Offer Status</th><th>Decided By</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="selection-tbody">
+              <tr><td colspan="10"><div class="empty-state"><div class="empty-icon">🔄</div><p>Loading…</p></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ADD / EDIT SELECTION MODAL -->
+<div class="modal-overlay" id="modal-selection">
+  <div class="modal" style="max-width:620px;">
+    <div class="modal-header">
+      <h3 id="sel-modal-title">Add Selection Record</h3>
+      <button class="modal-close" onclick="closeModal('modal-selection')">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="form-selection">
+        <input type="hidden" id="sl-id"/>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Candidate *</label>
+            <select id="sl-candidate" required>
+              <option value="">-- Select Candidate --</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Total Score</label><input id="sl-score" type="number" min="0" placeholder="85"/></div>
+          <div class="form-group"><label>Rank</label><input id="sl-rank" type="number" min="1" placeholder="1"/></div>
+          <div class="form-group">
+            <label>Final Decision *</label>
+            <select id="sl-final">
+              <option>Pending</option><option>Selected</option>
+              <option>Rejected</option><option>Waitlisted</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Offer Status</label>
+            <select id="sl-offer">
+              <option>Not Issued</option><option>Offer Sent</option>
+              <option>Offer Accepted</option><option>Offer Declined</option><option>Offer Revoked</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Offer Date</label><input id="sl-offerdate" type="date"/></div>
+          <div class="form-group"><label>Offer Deadline</label><input id="sl-deadline" type="date"/></div>
+          <div class="form-group full"><label>Decided By</label><input id="sl-decidedby" placeholder="Coordinator / Committee name"/></div>
+          <div class="form-group full"><label>Comments</label><textarea id="sl-comments" placeholder="Selection rationale, notes…"></textarea></div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-selection')">Cancel</button>
+      <button class="btn btn-primary" id="btn-save-selection">💾 Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- OFFER STATUS MODAL -->
+<div class="modal-overlay" id="modal-offer">
+  <div class="modal" style="max-width:420px;">
+    <div class="modal-header">
+      <h3>Update Offer Status</h3>
+      <button class="modal-close" onclick="closeModal('modal-offer')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="of-id"/>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>Offer Status</label>
+          <select id="of-status">
+            <option>Not Issued</option><option>Offer Sent</option>
+            <option>Offer Accepted</option><option>Offer Declined</option><option>Offer Revoked</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Offer Date</label><input id="of-date" type="date"/></div>
+        <div class="form-group"><label>Response Deadline</label><input id="of-deadline" type="date"/></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-offer')">Cancel</button>
+      <button class="btn btn-primary" id="btn-save-offer">📬 Update Offer</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="js/utils.js"></script>
+<script src="js/selection.js"></script>
+</body>
+</html>

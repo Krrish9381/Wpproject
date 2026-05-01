@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>LNMIIT | Test & Interview Results</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-badge">LN</div>
+    <h2>LNMIIT</h2>
+    <p>Selection Module</p>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-title">Main</div>
+    <a href="/"           class="nav-item"><span class="icon">🏠</span> Dashboard</a>
+    <div class="nav-section-title">Modules</div>
+    <a href="/candidates" class="nav-item"><span class="icon">👥</span> Candidates & Shortlist</a>
+    <a href="/results"    class="nav-item active"><span class="icon">📋</span> Test / Interview Results</a>
+    <a href="/selection"  class="nav-item"><span class="icon">🏆</span> Final Selection & Offers</a>
+  </nav>
+  <div class="sidebar-footer"><p></p></div>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-left"><h1>Test & Interview Results</h1><p>Upload and track evaluation scores per candidate</p></div>
+    <div class="topbar-right">
+      <button class="btn btn-primary" id="btn-add-result">+ Add Result</button>
+      <div class="avatar">AD</div>
+    </div>
+  </header>
+
+  <main class="content">
+    <!-- Stats -->
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:24px;">
+      <div class="stat-card gold"> <div class="stat-icon">📄</div><div class="stat-value" id="rs-total">–</div><div class="stat-label">Total Records</div></div>
+      <div class="stat-card blue"> <div class="stat-icon">✍️</div><div class="stat-value" id="rs-written">–</div><div class="stat-label">Written Tests</div></div>
+      <div class="stat-card green"><div class="stat-icon">🎤</div><div class="stat-value" id="rs-interview">–</div><div class="stat-label">Interviews</div></div>
+      <div class="stat-card purple"><div class="stat-icon">📊</div><div class="stat-value" id="rs-avgpct">–</div><div class="stat-label">Avg Score %</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>📋 All Results</h2>
+        <div class="filter-row">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="search-result" placeholder="Search candidate name or roll no…"/>
+          </div>
+          <select class="filter-select" id="filter-type">
+            <option value="">All Types</option>
+            <option>Written Test</option><option>Aptitude Test</option>
+            <option>Technical Interview</option><option>HR Interview</option>
+            <option>Group Discussion</option><option>Other</option>
+          </select>
+          <select class="filter-select" id="filter-round">
+            <option value="">All Rounds</option>
+            <option value="1">Round 1</option><option value="2">Round 2</option>
+            <option value="3">Round 3</option>
+          </select>
+        </div>
+      </div>
+      <div class="card-body" style="padding:0;">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th><th>Candidate</th><th>Roll No</th><th>Type</th>
+                <th>Round</th><th>Marks</th><th>Percentage</th><th>Grade</th>
+                <th>Conducted By</th><th>Date</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="results-tbody">
+              <tr><td colspan="11"><div class="empty-state"><div class="empty-icon">🔄</div><p>Loading…</p></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ADD / EDIT RESULT MODAL -->
+<div class="modal-overlay" id="modal-result">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="result-modal-title">Add Result</h3>
+      <button class="modal-close" onclick="closeModal('modal-result')">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="form-result">
+        <input type="hidden" id="r-id"/>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Candidate *</label>
+            <select id="r-candidate" required>
+              <option value="">-- Select Candidate --</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Evaluation Type *</label>
+            <select id="r-type" required>
+              <option>Written Test</option><option>Aptitude Test</option>
+              <option>Technical Interview</option><option>HR Interview</option>
+              <option>Group Discussion</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Round</label>
+            <select id="r-round">
+              <option value="1">Round 1</option>
+              <option value="2">Round 2</option>
+              <option value="3">Round 3</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Marks Obtained</label><input id="r-marks" type="number" min="0" placeholder="75"/></div>
+          <div class="form-group"><label>Total Marks</label><input id="r-total" type="number" min="1" placeholder="100"/></div>
+          <div class="form-group">
+            <label>Grade</label>
+            <select id="r-grade">
+              <option>N/A</option><option>A+</option><option>A</option>
+              <option>B</option><option>C</option><option>D</option>
+              <option>F</option><option>Pass</option><option>Fail</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Conducted By</label><input id="r-by" placeholder="Prof. / Panel Name"/></div>
+          <div class="form-group"><label>Date Conducted</label><input id="r-date" type="date"/></div>
+          <div class="form-group full"><label>Remarks</label><textarea id="r-remarks" placeholder="Any additional observations…"></textarea></div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-result')">Cancel</button>
+      <button class="btn btn-primary" id="btn-save-result">💾 Save Result</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="js/utils.js"></script>
+<script src="js/results.js"></script>
+</body>
+</html>
